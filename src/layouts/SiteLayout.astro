@@ -32,9 +32,9 @@ if (!language) throw new Error(`Missing route for locale "${locale}"`);
 const canonical = `https://go.aiixi.cc${language.path}`;
 const lang = language.locale;
 const ogImages: Record<Locale, string> = {
-  "zh-tw": "/images/og_zh-tw.webp",
-  en: "/images/og_en.webp",
-  ja: "/images/og_ja.webp",
+  "zh-tw": "https://go.aiixi.cc/images/og_zh-tw.webp",
+  en: "https://go.aiixi.cc/images/og_en.webp",
+  ja: "https://go.aiixi.cc/images/og_ja.webp",
 };
 const ogImage = ogImages[locale];
 ---
