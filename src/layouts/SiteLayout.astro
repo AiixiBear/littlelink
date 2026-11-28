@@ -31,6 +31,12 @@ const language = languages.find((item) => item.key === locale);
 if (!language) throw new Error(`Missing route for locale "${locale}"`);
 const canonical = `https://go.aiixi.cc${language.path}`;
 const lang = language.locale;
+const ogImages: Record<Locale, string> = {
+  "zh-tw": "/images/og_zh-tw.webp",
+  en: "/images/og_en.webp",
+  ja: "/images/og_ja.webp",
+};
+const ogImage = ogImages[locale];
 ---
 
 <!doctype html>
@@ -52,7 +58,7 @@ const lang = language.locale;
 
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={ogDescription} />
-    <meta property="og:image" content="https://www.aiixi.cc/img/aiixi_go.webp" />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
@@ -62,7 +68,7 @@ const lang = language.locale;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={ogDescription} />
-    <meta name="twitter:image" content="https://www.aiixi.cc/img/aiixi_go.webp" />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="yandex-verification" content="af664e13bded830e" />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
